@@ -1,0 +1,578 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0e17;
+    color: white;
+}
+
+/* LOGIN */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 450px;
+    background: #121927;
+    border: 1px solid #233044;
+    border-radius: 18px;
+    padding: 40px;
+    text-align: center;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    border: 3px solid #00d2ff;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #00d2ff;
+}
+
+.login-box h1 {
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #8093ad;
+    margin-top: 8px;
+}
+
+.vehicle-badge {
+    margin-top: 30px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(0, 210, 255, 0.1);
+    color: #00d2ff;
+    font-size: 14px;
+}
+
+.login-text {
+    color: #8093ad;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+#loginButton,
+.control-card button {
+    border: none;
+    cursor: pointer;
+    background: #0052cc;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#loginButton {
+    width: 100%;
+}
+
+#loginButton:hover,
+.control-card button:hover {
+    transform: scale(1.03);
+    background: #0066ff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* APP */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #121927;
+    border-right: 1px solid #233044;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00d2ff;
+    margin-bottom: 35px;
+}
+
+.sidebar-logo i {
+    margin-right: 10px;
+}
+
+.nav-button,
+.logout-button {
+    border: none;
+    background: transparent;
+    color: #8093ad;
+    padding: 15px;
+    text-align: left;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.nav-button i,
+.logout-button i {
+    width: 25px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #1c2638;
+    color: #00d2ff;
+}
+
+.logout-button {
+    margin-top: auto;
+    color: #ef4444;
+}
+
+.content {
+    flex: 1;
+    padding: 35px;
+    max-width: 1400px;
+}
+
+.page {
+    display: none;
+}
+
+.active-page {
+    display: block;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8093ad;
+}
+
+.top-header h2 {
+    margin-top: 5px;
+    font-size: 30px;
+}
+
+.online {
+    background: #121927;
+    border: 1px solid #233044;
+    padding: 10px 15px;
+    border-radius: 20px;
+    color: #8093ad;
+}
+
+.online span {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #10b981;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.car-card {
+    height: 300px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #233044;
+}
+
+.car-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.car-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10, 14, 23, 0.9);
+    display: flex;
+    justify-content: space-around;
+    padding: 18px;
+    color: #8093ad;
+}
+
+.car-info i {
+    color: #00d2ff;
+    margin-right: 8px;
+}
+
+.car-info strong {
+    color: white;
+}
+
+.section-title {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.section-title h3 {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.section-title p,
+.page-subtitle {
+    color: #8093ad;
+    margin-top: 5px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.control-card,
+.climate-card,
+.telemetry-box,
+.profile-card,
+.vehicle-data,
+.setting,
+.tires div {
+    background: #121927;
+    border: 1px solid #233044;
+    border-radius: 14px;
+}
+
+.control-card {
+    padding: 25px;
+    text-align: center;
+}
+
+.control-card > i {
+    font-size: 30px;
+    color: #00d2ff;
+}
+
+.control-card h3 {
+    margin-top: 12px;
+}
+
+.control-card p {
+    color: #8093ad;
+    margin: 8px 0 15px;
+}
+
+.climate-card {
+    margin-top: 20px;
+    padding: 25px;
+}
+
+.climate-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.climate-top p {
+    color: #8093ad;
+    margin-top: 5px;
+}
+
+.climate-top i {
+    color: #00d2ff;
+}
+
+.temperature {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #233044;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.temperature button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #233044;
+    background: #1c2638;
+    color: white;
+    cursor: pointer;
+}
+
+.temperature h1 {
+    font-size: 32px;
+}
+
+.temperature p {
+    color: #8093ad;
+    font-size: 12px;
+}
+
+/* SWITCH */
+
+.switch {
+    position: relative;
+    width: 50px;
+    height: 25px;
+}
+
+.switch input {
+    opacity: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #334155;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.slider:before {
+    content: "";
+    width: 19px;
+    height: 19px;
+    background: white;
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #0052cc;
+}
+
+input:checked + .slider:before {
+    transform: translateX(25px);
+}
+
+/* TELEMETRIA */
+
+.page > h2 {
+    font-size: 30px;
+}
+
+.telemetry-grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.telemetry-box {
+    padding: 22px;
+}
+
+.telemetry-box i {
+    color: #00d2ff;
+    font-size: 25px;
+}
+
+.telemetry-box h3 {
+    margin-top: 12px;
+}
+
+.telemetry-box p {
+    color: #10b981;
+    margin-top: 5px;
+}
+
+.pneus-title {
+    margin: 30px 0 15px;
+}
+
+.tires {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.tires div {
+    padding: 20px;
+    text-align: center;
+}
+
+.tires p {
+    color: #8093ad;
+}
+
+.tires strong {
+    display: block;
+    font-size: 22px;
+    color: #00d2ff;
+    margin: 8px 0;
+}
+
+.tires span {
+    color: #10b981;
+}
+
+/* PERFIL */
+
+.profile-card {
+    padding: 35px;
+    text-align: center;
+}
+
+.profile-icon {
+    width: 80px;
+    height: 80px;
+    border: 2px solid #00d2ff;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #00d2ff;
+}
+
+.profile-card h2 {
+    margin-top: 15px;
+}
+
+.profile-card p {
+    color: #8093ad;
+    margin-top: 5px;
+}
+
+.vehicle-data {
+    margin-top: 20px;
+    padding: 25px;
+}
+
+.vehicle-data > h3 {
+    margin-bottom: 15px;
+    color: #8093ad;
+    font-size: 13px;
+}
+
+.vehicle-data div {
+    padding: 15px 0;
+    border-bottom: 1px solid #233044;
+    display: flex;
+    justify-content: space-between;
+}
+
+.vehicle-data span {
+    color: #8093ad;
+}
+
+/* CONFIGURAÇÕES */
+
+.settings-list {
+    margin-top: 25px;
+}
+
+.setting {
+    padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting p {
+    color: #8093ad;
+    margin-top: 5px;
+}
+
+.setting input {
+    width: 20px;
+    height: 20px;
+    accent-color: #0052cc;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        width: 70px;
+        padding: 15px 8px;
+    }
+
+    .sidebar-logo span,
+    .nav-button,
+    .logout-button {
+        font-size: 0;
+    }
+
+    .sidebar-logo i,
+    .nav-button i,
+    .logout-button i {
+        font-size: 20px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .controls,
+    .tires {
+        grid-template-columns: 1fr;
+    }
+
+    .car-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .car-card {
+        height: 250px;
+    }
+
+    .telemetry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-data div {
+        flex-direction: column;
+        gap: 5px;
+    }
+}

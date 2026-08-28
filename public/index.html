@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jetta Connect</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="loginScreen" class="login-screen">
+
+        <div class="login-box">
+
+            <div class="logo">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+
+            <h1>VOLKSWAGEN</h1>
+
+            <p class="subtitle">
+                Jetta Connect & Telemetry
+            </p>
+
+            <div class="vehicle-badge">
+                <i class="fa-solid fa-car"></i>
+                Jetta GLI 350 TSI • 2.0 Turbo
+            </div>
+
+            <p class="login-text">
+                Acesse o controle remoto, telemetria em tempo real e parâmetros
+                de performance do seu veículo.
+            </p>
+
+            <button id="loginButton">
+                Conectar ao Veículo
+                <i class="fa-solid fa-wifi"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- APLICATIVO -->
+    <div id="appScreen" class="app hidden">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-car-side"></i>
+                <span>JETTA</span>
+            </div>
+
+            <button class="nav-button active" data-page="home">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </button>
+
+            <button class="nav-button" data-page="telemetry">
+                <i class="fa-solid fa-chart-line"></i>
+                Telemetria
+            </button>
+
+            <button class="nav-button" data-page="profile">
+                <i class="fa-solid fa-user"></i>
+                Perfil
+            </button>
+
+            <button class="nav-button" data-page="settings">
+                <i class="fa-solid fa-gear"></i>
+                Configurações
+            </button>
+
+            <button id="logoutButton" class="logout-button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sair
+            </button>
+
+        </aside>
+
+
+        <main class="content">
+
+            <!-- HOME -->
+            <section id="home" class="page active-page">
+
+                <div class="top-header">
+
+                    <div>
+                        <p class="welcome">BEM-VINDO DE VOLTA</p>
+                        <h2>Jetta GLI 350 TSI</h2>
+                    </div>
+
+                    <div class="online">
+                        <span></span>
+                        4G Online
+                    </div>
+
+                </div>
+
+
+                <div class="car-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80"
+                        alt="Carro"
+                    >
+
+                    <div class="car-info">
+                        <p>
+                            <i class="fa-solid fa-gauge"></i>
+                            Autonomia: <strong>540 km</strong>
+                        </p>
+
+                        <p>
+                            <i class="fa-solid fa-gas-pump"></i>
+                            Tanque: <strong>78%</strong>
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="section-title">
+                    <h3>COMANDOS REMOTOS</h3>
+                    <p>Controle funções do veículo</p>
+                </div>
+
+
+                <div class="controls">
+
+                    <div id="engineCard" class="control-card">
+                        <i class="fa-solid fa-power-off"></i>
+                        <h3>Motor</h3>
+                        <p id="engineStatus">Desligado</p>
+
+                        <button id="engineButton">
+                            Ligar Motor
+                        </button>
+                    </div>
+
+
+                    <div id="lockCard" class="control-card">
+                        <i id="lockIcon" class="fa-solid fa-lock"></i>
+                        <h3>Portas</h3>
+                        <p id="lockStatus">Trancado</p>
+
+                        <button id="lockButton">
+                            Destrancar
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="climate-card">
+
+                    <div class="climate-top">
+
+                        <div>
+                            <h3>
+                                <i class="fa-regular fa-snowflake"></i>
+                                Ar-Condicionado
+                            </h3>
+
+                            <p>Controle de temperatura</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox" id="acSwitch" checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div id="temperatureControls" class="temperature">
+
+                        <button id="minusTemp">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <div>
+                            <h1 id="temperature">21°C</h1>
+                            <p>Temperatura Desejada</p>
+                        </div>
+
+                        <button id="plusTemp">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TELEMETRIA -->
+            <section id="telemetry" class="page">
+
+                <h2>Telemetria e Saúde</h2>
+
+                <p class="page-subtitle">
+                    Monitoramento dos componentes em tempo real.
+                </p>
+
+
+                <div class="telemetry-grid">
+
+                    <div class="telemetry-box">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3>Motor</h3>
+                        <p>Sistemas OK</p>
+                    </div>
+
+                    <div class="telemetry-box">
+                        <i class="fa-solid fa-battery-three-quarters"></i>
+                        <h3>Bateria</h3>
+                        <p>12.6V</p>
+                    </div>
+
+                    <div class="telemetry-box">
+                        <i class="fa-solid fa-oil-can"></i>
+                        <h3>Óleo</h3>
+                        <p>88% restante</p>
+                    </div>
+
+                    <div class="telemetry-box">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <h3>Velocidade</h3>
+                        <p>0 km/h</p>
+                    </div>
+
+                </div>
+
+
+                <h3 class="pneus-title">
+                    Monitoramento dos Pneus (TPMS)
+                </h3>
+
+
+                <div class="tires">
+
+                    <div>
+                        <p>Dianteiro Esq.</p>
+                        <strong>34 PSI</strong>
+                        <span>OK</span>
+                    </div>
+
+                    <div>
+                        <p>Dianteiro Dir.</p>
+                        <strong>34 PSI</strong>
+                        <span>OK</span>
+                    </div>
+
+                    <div>
+                        <p>Traseiro Esq.</p>
+                        <strong>32 PSI</strong>
+                        <span>OK</span>
+                    </div>
+
+                    <div>
+                        <p>Traseiro Dir.</p>
+                        <strong>32 PSI</strong>
+                        <span>OK</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PERFIL -->
+            <section id="profile" class="page">
+
+                <div class="profile-card">
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <h2>Proprietário Jetta GLI</h2>
+
+                    <p>VW ID: 984-219-401</p>
+
+                </div>
+
+
+                <div class="vehicle-data">
+
+                    <h3>DADOS DO VEÍCULO</h3>
+
+                    <div>
+                        <span>Modelo</span>
+                        <strong>Jetta GLI 350 TSI</strong>
+                    </div>
+
+                    <div>
+                        <span>Motor</span>
+                        <strong>2.0 TSI (231 cv)</strong>
+                    </div>
+
+                    <div>
+                        <span>Câmbio</span>
+                        <strong>DSG 7 velocidades</strong>
+                    </div>
+
+                    <div>
+                        <span>Chassi</span>
+                        <strong>3VW537AJ4NM091***</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONFIGURAÇÕES -->
+            <section id="settings" class="page">
+
+                <h2>Preferências</h2>
+
+                <p class="page-subtitle">
+                    Ajuste as permissões e parâmetros do aplicativo.
+                </p>
+
+
+                <div class="settings-list">
+
+                    <div class="setting">
+                        <div>
+                            <h3>Modo Manobrista</h3>
+                            <p>Limita a potência do veículo.</p>
+                        </div>
+
+                        <input type="checkbox">
+                    </div>
+
+
+                    <div class="setting">
+                        <div>
+                            <h3>Alerta de Velocidade</h3>
+                            <p>Notificar ao ultrapassar 120 km/h.</p>
+                        </div>
+
+                        <input type="checkbox" checked>
+                    </div>
+
+
+                    <div class="setting">
+                        <div>
+                            <h3>Trava Automática</h3>
+                            <p>Trancar portas ao se afastar.</p>
+                        </div>
+
+                        <input type="checkbox" checked>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
